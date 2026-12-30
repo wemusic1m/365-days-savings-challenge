@@ -1,3 +1,4 @@
+
 name: Build 365 Savings APK
 
 on:
@@ -23,16 +24,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
 
       - name: Install Android SDK
-        run: |
-          yes | sdkmanager --licenses || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Extract project
-        run: |
-          unzip 365-Days-Savings-Android-Source.zip -d appsrc
+        run: unzip 365-Days-Savings-Android-Source.zip -d appsrc
 
       - name: Build APK
         run: gradle -p appsrc assembleDebug
